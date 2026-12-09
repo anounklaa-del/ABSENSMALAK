@@ -34,7 +34,27 @@ export const DEFAULT_PROFILE: TeacherProfile = {
   password: '123456',
 };
 
+export const DEFAULT_ADMIN_USER: TeacherProfile = {
+  id: 'user-admin',
+  name: 'Admin Sekolah',
+  role: 'Administrator Sistem',
+  statusLabel: 'Aktif',
+  nip: 'admin',
+  birthInfo: 'Alalak, 01-01-1985',
+  gender: 'Laki-laki',
+  rank: 'Administrator',
+  unitKerja: 'SMA Negeri 1 Alalak',
+  phone: '0811 5000 1001',
+  email: 'admin@sman1alalak.sch.id',
+  schoolName: 'SMA Negeri 1 Alalak',
+  schoolMotto: 'Berprestasi, Berkarakter, Berbudaya',
+  avatarUrl: DEFAULT_AVATAR_IMAGE,
+  isAdmin: true,
+  password: 'admin123',
+};
+
 export const INITIAL_USERS: TeacherProfile[] = [
+  DEFAULT_ADMIN_USER,
   DEFAULT_PROFILE,
   {
     id: 'user-siti',

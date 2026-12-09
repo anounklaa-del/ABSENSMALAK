@@ -31,6 +31,7 @@ import { ScanQrScreen } from './components/ScanQrScreen';
 import { SchoolCrest } from './components/SchoolCrest';
 import { SettingsScreen } from './components/SettingsScreen';
 import {
+  DEFAULT_ADMIN_USER,
   DEFAULT_AVATAR_IMAGE,
   DEFAULT_PROFILE,
   DEFAULT_SETTINGS,
@@ -144,10 +145,14 @@ export default function App() {
   }));
   const [users, setUsers] = useState<TeacherProfile[]>(() => {
     const stored = readStorage<TeacherProfile[]>(STORAGE_KEYS.users, INITIAL_USERS);
-    return stored.map((u) => ({
+    const normalized = stored.map((u) => ({
       ...u,
       isAdmin: u.isAdmin ?? u.id === DEFAULT_PROFILE.id,
     }));
+    const hasDedicatedAdmin = normalized.some(
+      (u) => u.id === DEFAULT_ADMIN_USER.id || u.nip.trim().toLowerCase() === 'admin'
+    );
+    return hasDedicatedAdmin ? normalized : [DEFAULT_ADMIN_USER, ...normalized];
   });
   const [settings, setSettings] = useState<AppSettings>(() => ({
     ...DEFAULT_SETTINGS,

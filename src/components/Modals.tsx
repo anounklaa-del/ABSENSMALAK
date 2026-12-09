@@ -454,14 +454,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 htmlFor="login-identifier"
                 className="block font-semibold text-slate-600 dark:text-slate-300 mb-1"
               >
-                NIP atau Email
+                NIP, Email, atau Username
               </label>
               <input
                 id="login-identifier"
                 type="text"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="Masukkan NIP atau Email..."
+                placeholder="Masukkan NIP, Email, atau username..."
                 className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono-tabular text-[#0f2547] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0d62d6]"
                 required
               />
