@@ -1,0 +1,6 @@
+{
+  "name": "Absensi SMA Negeri 1 Alalak",
+  "description": "Aplikasi absensi digital guru dan tenaga kependidikan SMA Negeri 1 Alalak dengan lokasi realtime, foto selfi kehadiran, tanda tangan digital, dan riwayat kehadiran.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
