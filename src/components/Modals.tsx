@@ -10,7 +10,6 @@ import {
   Lock,
   LogIn,
   ShieldCheck,
-  UserCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -385,8 +384,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   activeProfile,
   onSignInUser,
 }) => {
-  const [identifier, setIdentifier] = useState(activeProfile.nip);
-  const [password, setPassword] = useState('123456');
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -511,80 +510,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <span>Masuk Sekarang</span>
             </button>
           </form>
-
-          {/* Registered Users Quick Selection */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-            <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-              Pilih Akun Terdaftar (Sandi default: <span className="font-mono-tabular">123456</span>)
-            </p>
-            <div className="max-h-44 overflow-y-auto space-y-2 pr-0.5">
-              {users.map((u) => (
-                <div
-                  key={u.id}
-                  onClick={() => {
-                    setIdentifier(u.nip);
-                    setPassword(u.password || '123456');
-                    setErrorMsg(null);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setIdentifier(u.nip);
-                      setPassword(u.password || '123456');
-                      setErrorMsg(null);
-                    }
-                  }}
-                  className={`flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border transition-colors cursor-pointer ${
-                    identifier.trim() === u.nip
-                      ? 'bg-[#eef4ff] dark:bg-sky-950/50 border-[#0d62d6] dark:border-sky-500'
-                      : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200/70 dark:border-slate-700 hover:border-blue-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <img
-                      src={u.avatarUrl}
-                      alt={u.name}
-                      referrerPolicy="no-referrer"
-                      className="w-10 h-10 rounded-full object-cover object-top shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <p className="text-xs font-bold text-[#0f2547] dark:text-white truncate">
-                          {u.name}
-                        </p>
-                        {u.isAdmin && (
-                          <span className="px-1.5 py-0.5 rounded bg-[#0d62d6] text-white text-[9px] font-bold">
-                            Admin
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono-tabular truncate">
-                        {u.nip}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (u.statusLabel !== 'Aktif') {
-                        setErrorMsg('Akun berstatus Nonaktif.');
-                        return;
-                      }
-                      onSignInUser(u);
-                    }}
-                    className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-blue-200 dark:border-slate-600 text-[#0d62d6] dark:text-sky-300 text-[11px] font-bold flex items-center gap-1 shrink-0 hover:bg-blue-50 cursor-pointer"
-                  >
-                    <UserCheck className="w-3.5 h-3.5" />
-                    <span>Masuk</span>
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </div>

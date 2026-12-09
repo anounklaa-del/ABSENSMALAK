@@ -135,7 +135,7 @@ function formatNow(now: Date) {
 
 export default function App() {
   const [screenStack, setScreenStack] = useState<ScreenId[]>(['beranda']);
-  const [isSignedIn, setIsSignedIn] = useState(true);
+  const [isSignedIn, setIsSignedIn] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
   const [profile, setProfile] = useState<TeacherProfile>(() => ({
